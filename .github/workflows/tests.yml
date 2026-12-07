@@ -1,0 +1,19 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container: swift:6.4.2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test against libm, and the same bits as on other platforms
+        run: swift test
