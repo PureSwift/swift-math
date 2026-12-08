@@ -51,6 +51,16 @@ docker run --rm -v "$PWD:/src" -w /src swift:6.4.2 Scripts/build-embedded.sh
 builds it as Embedded Swift for Linux, armv7 and x86_64 bare metal, and
 wasm32, and lists the symbols each needs.
 
+## CMake
+
+```bash
+cmake -G Ninja -B build && cmake --build build && cmake --install build
+```
+
+builds `SwiftMath` as a shared library and installs it, with its module, in
+the Swift resource directory's layout (`lib/swift/linux`), for a system image
+such as Buildroot's, where swift-sprite's CMake build finds it.
+
 ## Origins
 
 - `sin`, `cos`, `tan`, `asin`, `acos`, `atan` and `atan2` are FreeBSD's
