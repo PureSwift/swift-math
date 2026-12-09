@@ -53,13 +53,18 @@ wasm32, and lists the symbols each needs.
 
 ## CMake
 
-```bash
-cmake -G Ninja -B build && cmake --build build && cmake --install build
+A CMake build sits beside SwiftPM for system images such as Buildroot. It
+builds `SwiftMath` as a shared library and installs it with its module into
+the Swift resource directory, where the compiler finds it:
+
+```sh
+cmake -B build -G Ninja
+cmake --build build
+cmake --install build
 ```
 
-builds `SwiftMath` as a shared library and installs it, with its module, in
-the Swift resource directory's layout (`lib/swift/linux`), for a system image
-such as Buildroot's, where swift-sprite's CMake build finds it.
+It needs nothing else, as the library imports nothing. When cross compiling,
+`SWIFT_SYSTEM_ARCH` names the architecture's directory of modules.
 
 ## Origins
 
